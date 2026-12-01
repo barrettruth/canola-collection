@@ -307,17 +307,15 @@ canola-resession                                            *canola-resession*
 ==============================================================================
 INSTALLATION                                       *canola-collection-install*
 
-Requires the `canola` branch of canola.nvim. With lazy.nvim: >lua
-
-  {
-    'https://forge.barrettruth.com/barrettruth/canola-collection',
-    dependencies = {
-      {
-        'https://forge.barrettruth.com/barrettruth/canola.nvim',
-        branch = 'canola',
-      },
+With vim.pack (Neovim 0.12+): >lua
+  vim.g.canola_git = {} -- Enable the Git component.
+  vim.pack.add({
+    {
+      src = 'https://forge.barrettruth.com/barrettruth/canola.nvim',
+      version = 'canola',
     },
-  }
+    'https://forge.barrettruth.com/barrettruth/canola-collection',
+  }, { load = true })
 <
 
  vim:tw=78:ts=8:ft=help:norl:

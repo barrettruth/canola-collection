@@ -15,18 +15,14 @@ only what you need — canola core ships with the local filesystem adapter only.
 
 ## Installation
 
-The collection requires the `canola` branch of canola.nvim. With lazy.nvim:
+With `vim.pack` (Neovim 0.12+):
 
 ```lua
-{
+vim.g.canola_git = {} -- Enable the Git component.
+vim.pack.add({
+  { src = 'https://forge.barrettruth.com/barrettruth/canola.nvim', version = 'canola' },
   'https://forge.barrettruth.com/barrettruth/canola-collection',
-  dependencies = {
-    {
-      'https://forge.barrettruth.com/barrettruth/canola.nvim',
-      branch = 'canola',
-    },
-  },
-}
+}, { load = true })
 ```
 
 Components are opt-in. Define a component's `vim.g.canola_*` table before
