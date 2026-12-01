@@ -55,7 +55,7 @@ body:
         ```
         NVIM_APPNAME=canola-collection-repro nvim -u repro.lua
         ```
-        This uses vim.pack (Neovim 0.12+). Enable the component you are reporting.
+        Confirm the bug reproduces with this config before submitting.
       render: lua
       value: |
         vim.g.canola_git = {}
