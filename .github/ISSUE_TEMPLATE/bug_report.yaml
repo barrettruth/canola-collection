@@ -53,26 +53,15 @@ body:
       description: |
         Save the script below as `repro.lua`, edit if needed, and run:
         ```
-        nvim -u repro.lua
+        NVIM_APPNAME=canola-collection-repro nvim -u repro.lua
         ```
         Confirm the bug reproduces with this config before submitting.
       render: lua
       value: |
-        vim.env.LAZY_STDPATH = '.repro'
-        load(vim.fn.system('curl -s https://raw.githubusercontent.com/folke/lazy.nvim/main/bootstrap.lua'))()
-        require('lazy').setup({
-          spec = {
-            {
-              'barrettruth/canola.nvim',
-              branch = 'canola',
-              init = function()
-                vim.g.canola = {}
-              end,
-            },
-            {
-              'barrettruth/canola-collection',
-            },
-          },
-        })
+        vim.g.canola_git = {}
+        vim.pack.add({
+          { src = 'https://forge.barrettruth.com/barrettruth/canola.nvim', version = 'canola' },
+          'https://forge.barrettruth.com/barrettruth/canola-collection',
+        }, { confirm = false, load = true })
     validations:
       required: true

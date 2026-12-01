@@ -1,8 +1,8 @@
 # canola-collection
 
 Optional adapters and extensions for
-[canola.nvim](https://github.com/barrettruth/canola.nvim). Install only what you
-need — canola core ships with the local filesystem adapter only.
+[canola.nvim](https://forge.barrettruth.com/barrettruth/canola.nvim). Install
+only what you need — canola core ships with the local filesystem adapter only.
 
 | Component                             | Description                            |
 | ------------------------------------- | -------------------------------------- |
@@ -15,7 +15,15 @@ need — canola core ships with the local filesystem adapter only.
 
 ## Installation
 
-Install with your package manager of choice.
+With `vim.pack` (Neovim 0.12+):
+
+```lua
+vim.g.canola_git = {} -- Enable the Git component.
+vim.pack.add({
+  { src = 'https://forge.barrettruth.com/barrettruth/canola.nvim', version = 'canola' },
+  'https://forge.barrettruth.com/barrettruth/canola-collection',
+}, { load = true })
+```
 
 Components are opt-in. Define a component's `vim.g.canola_*` table before
 canola-collection loads to register it. Empty tables enable defaults. No
